@@ -49,3 +49,5 @@ if (bookingForm) {
         bookingForm.reset();
     });
 }
+// Добавлено 09.12.2024
+console.log('Сайт фотостудии загружен');
