@@ -1,53 +1,56 @@
-// Mobile menu
-const menuToggle = document.querySelector('.menu-toggle');
-const navList = document.querySelector('.nav-list');
+// Меню для мобильных устройств
+const menuButton = document.querySelector('.menu-toggle');
+const menuList = document.querySelector('.nav-list');
 
-if (menuToggle) {
-    menuToggle.addEventListener('click', () => {
-        menuToggle.classList.toggle('active');
-        navList.classList.toggle('active');
+if (menuButton) {
+    menuButton.addEventListener('click', function () {
+        menuButton.classList.toggle('active');
+        menuList.classList.toggle('active');
     });
 }
 
-// Close menu on link click
-const navLinks = document.querySelectorAll('.nav-list a');
-navLinks.forEach(link => {
-    link.addEventListener('click', () => {
-        menuToggle.classList.remove('active');
-        navList.classList.remove('active');
+// Закрыть меню при клике на ссылку
+const menuLinks = document.querySelectorAll('.nav-list a');
+menuLinks.forEach(link => {
+    link.addEventListener('click', function () {
+        menuButton.classList.remove('active');
+        menuList.classList.remove('active');
     });
 });
 
-// Smooth scroll
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
+// Плавная прокрутка
+const allLinks = document.querySelectorAll('a[href^="#"]');
+allLinks.forEach(link => {
+    link.addEventListener('click', function (e) {
         e.preventDefault();
         const targetId = this.getAttribute('href');
         if (targetId === '#') return;
-        const targetElement = document.querySelector(targetId);
-        if (targetElement) {
+
+        const targetSection = document.querySelector(targetId);
+        if (targetSection) {
             window.scrollTo({
-                top: targetElement.offsetTop - 80,
+                top: targetSection.offsetTop - 80,
                 behavior: 'smooth'
             });
         }
     });
 });
 
-// Booking form
+// Форма бронирования
 const bookingForm = document.getElementById('booking-form');
 if (bookingForm) {
-    bookingForm.addEventListener('submit', (e) => {
+    bookingForm.addEventListener('submit', function (e) {
         e.preventDefault();
-        const nameInput = bookingForm.querySelector('input[type="text"]');
-        const phoneInput = bookingForm.querySelector('input[type="tel"]');
-        if (!nameInput.value || !phoneInput.value) {
-            alert('Пожалуйста, заполните обязательные поля: имя и телефон.');
+
+        const nameField = bookingForm.querySelector('input[type="text"]');
+        const phoneField = bookingForm.querySelector('input[type="tel"]');
+
+        if (!nameField.value || !phoneField.value) {
+            alert('Пожалуйста, заполните имя и телефон');
             return;
         }
-        alert(`Спасибо за заявку, ${nameInput.value}! Мы свяжемся с вами в ближайшее время.`);
+
+        alert('Спасибо за заявку! Мы свяжемся с вами в ближайшее время.');
         bookingForm.reset();
     });
 }
-// Добавлено 09.12.2024
-console.log('Сайт фотостудии загружен');
